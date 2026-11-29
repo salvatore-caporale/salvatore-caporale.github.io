@@ -743,7 +743,6 @@ if(CFG.photos.length){$("galleria").hidden=false;$("navfoto").hidden=false;$("ga
 const gal=$("gal");const step=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:"smooth"});
 $("gp").onclick=()=>step(-1);$("gn").onclick=()=>step(1);
 gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
-$("credit").innerHTML=bi("Fotografie utilizzate con autorizzazione.","Photographs used with permission.");
 /* gate bars */
 let b="";for(let x=6;x<1200;x+=22)b+=`<rect x="${x}" y="555" width="5" height="51" fill="url(#inox)"/>`;const bars=document.getElementById("bars");if(bars)bars.innerHTML=b;
 /* draft banner */
