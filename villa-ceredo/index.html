@@ -46,8 +46,9 @@ h3{font-size:18px;margin:0 0 4px;font-weight:700}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,box-shadow .3s}
 nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 nav .wrap{display:flex;align-items:center;gap:8px 26px;padding:14px max(5vw,16px);flex-wrap:wrap}
-nav .brand{font-weight:800;letter-spacing:-.01em;margin-right:auto;text-decoration:none;color:#fff}
-nav.solid .brand{color:var(--ink)}
+nav .brand{font-weight:800;letter-spacing:.06em;margin-right:auto;text-decoration:none;color:#bfe0ff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+nav.solid .brand{color:light-dark(#1d3b5a,#bfe0ff);text-shadow:none}
+.hero h1 .vc{display:block;color:#bfe0ff;font-size:.62em;letter-spacing:.08em;line-height:1;margin-bottom:.18em;text-shadow:0 2px 14px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.4)}
 nav .links{display:flex;gap:22px;flex-wrap:wrap}
 nav .links a{text-decoration:none;font-size:15px;color:rgba(255,255,255,.85)}
 nav.solid .links a{color:var(--mute)}
@@ -288,7 +289,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
 <body>
 
 <nav id="nav"><div class="wrap">
-  <a class="brand" href="#top">Villa Ceredo</a>
+  <a class="brand" href="#top">VILLA CEREDO</a>
   <div class="links">
     <a href="#giornata"><span class="it">Una giornata</span><span class="en">A day here</span></a>
     <a href="#casa"><span class="it">Tecnologia e sicurezza</span><span class="en">Technology and security</span></a>
@@ -346,7 +347,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
   </div>
   <div class="in">
     <div id="heroText">
-            <h1><span class="it">Villa Ceredo, tecnologica e sicura</span><span class="en">Villa Ceredo, smart and secure</span></h1>
+            <h1><span class="vc">VILLA CEREDO</span><span class="it">tecnologica e sicura</span><span class="en">smart and secure</span></h1>
       <p class="sub it">In vendita a Borgomanero (Novara): villa indipendente del 2011 in pietra di Luserna: 6 camere, 4 bagni, taverna indipendente e box per tre auto, a pochi minuti dai laghi d'Orta e Maggiore.</p>
       <p class="sub en">For sale in Borgomanero (Novara): a 2011 detached villa in Luserna stone: 6 bedrooms, 4 bathrooms, a self-contained lower ground and a three-car garage, minutes from Lake Orta and Lake Maggiore.</p>
       <div class="ctas">
