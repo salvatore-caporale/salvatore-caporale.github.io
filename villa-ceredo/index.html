@@ -76,6 +76,10 @@ figure:hover .zchip,figure:focus-visible .zchip{transform:scale(1.12);background
 .ipill.onplan{position:absolute;top:12px;left:12px;margin:0;z-index:2;background:rgba(255,255,255,.92);color:#141c20!important;border-color:#dfe4e2}
 @media(prefers-reduced-motion:no-preference){.ipill svg circle:last-child{animation:ip 2.4s ease-out infinite;transform-origin:12px 12px}}
 @keyframes ip{0%{opacity:1;transform:scale(.6)}70%,100%{opacity:0;transform:scale(1.25)}}
+.plan .bcue{fill:rgba(200,69,42,.10);stroke:#c8452a;stroke-width:2;stroke-dasharray:6 5;pointer-events:none}
+.plan .btap{pointer-events:none}.plan .btap .dot{fill:#c8452a;stroke:#fff;stroke-width:2}.plan .btap .ring{fill:none;stroke:#c8452a;stroke-width:2}.plan .btap path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){.plan .btap .ring{animation:bt 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes bt{0%{opacity:.9;transform:scale(.6)}75%,100%{opacity:0;transform:scale(1.5)}}
 .plan .zbadge{pointer-events:none}.plan .zbadge circle{fill:#c8452a;stroke:#fff;stroke-width:2}.plan .zbadge path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .zmini{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#c8452a;margin-left:8px;vertical-align:-4px}
 .zmini svg,.plan .zmini svg{position:static!important;display:block!important;width:11px!important;height:11px!important;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -724,6 +728,9 @@ const F={
  stair:(a,b,c,d)=>{let s="";const v=d-b>c-a;const st=13;if(v){for(let y=b+st;y<d-4;y+=st)s+=`<path d="M${a+6} ${y}H${c-6}" stroke="#9aa19d" stroke-width="1.2"/>`;s+=`<path d="M${(a+c)/2} ${d-12}V${b+14}" stroke="#263236" stroke-width="1.6" marker-end="url(#ar)"/>`}return s}};
 const lab=(id,nm,ne,m,e,cx,cy,small,img)=>{const t1=nm.length>ne.length?nm:ne,t2=fmt(m)+" m²";const fs1=small?14:17,fs2=small?16:21;const w=Math.max(t1.length*fs1*.56,t2.length*fs2*.58)+22,h=small?46:56;
  return `<g class="lab" data-id="${id}" transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="6"/><text class="n it" text-anchor="middle" y="${small?-4:-5}" style="font-size:${fs1}px">${esc(nm)}</text><text class="n en" text-anchor="middle" y="${small?-4:-5}" style="font-size:${fs1}px">${esc(ne)}</text><text class="a" text-anchor="middle" y="${small?15:19}" style="font-size:${fs2}px">${esc(t2)}</text>${img?`<g class="zbadge" transform="translate(${w/2-2} ${-h/2+2})"><circle r="12"/><path d="M-5 -1.5V-5h3.5M5 -1.5V-5H1.5M-5 1.5V5h3.5M5 1.5V5H1.5"/></g>`:""}</g>`};
+const bathCue=l=>l.rooms.filter(r=>r.img).map(r=>{const big=r.r.reduce((p,q)=>(q[2]-q[0])*(q[3]-q[1])>(p[2]-p[0])*(p[3]-p[1])?q:p);
+ const ly=(labPos[r.id]||[0,(big[1]+big[3])/2])[1];const x=(big[0]+big[2])/2,yt=big[1]+24,yb=big[3]-24,y=Math.abs(yt-ly)>Math.abs(yb-ly)?yt:yb;
+ return r.r.map(([a,b,c,d])=>`<rect class="bcue" x="${a+3}" y="${b+3}" width="${c-a-6}" height="${d-b-6}" rx="3"/>`).join("")+`<g class="btap" transform="translate(${x} ${y})"><circle class="ring" r="15"/><circle class="dot" r="9"/><path d="M-4 -1V-4h3M4 -1V-4H1M-4 1V4h3M4 1V4H1"/></g>`}).join("");
 const labPos={m1:[570,180],m5:[985,170],m8:[975,360],m2:[742,163],m4:[815,105],m6:[942,272],t3:[742,700],t4:[742,950],t5:[825,748],t6:[906,700],t7:[870,822],s2:[478,1690],s4:[745,1600],s5:[905,1655],s6:[907,1572],s8:[960,1792],t9:[1040,960],t10:[838,960],s1:[740,1430],t12:[640,575]};
 $("tabs").innerHTML=L.map((l,i)=>{const t=l.rooms.filter(r=>!r.x).reduce((s,r)=>s+r.m,0);return `<button role="tab" id="pl-t${i}" aria-selected="false">${bi(l.name,l.ne)}<small>${Math.round(t)} m²</small></button>`}).join("");
 const draw=i=>{const l=L[i],[x0,y0,x1,y1]=l.box;L.forEach((_,k)=>$("t"+k).setAttribute("aria-selected",k===i));document.dispatchEvent(new CustomEvent("pldraw",{detail:i}));
@@ -735,7 +742,7 @@ const draw=i=>{const l=L[i],[x0,y0,x1,y1]=l.box;L.forEach((_,k)=>$("t"+k).setAtt
   const big=r.r.reduce((p,q)=>(q[2]-q[0])*(q[3]-q[1])>(p[2]-p[0])*(p[3]-p[1])?q:p);let cx=(big[0]+big[2])/2,cy=(big[1]+big[3])/2;const small=(big[2]-big[0])<120||(big[3]-big[1])<90;
   if(labPos[r.id])[cx,cy]=labPos[r.id];
   if((big[2]-big[0])<60&&!labPos[r.id])return;
-  lb+=lab(r.id,(big[2]-big[0])<70?r.n.split(" ")[0]:r.n,(big[2]-big[0])<70?r.ne.split(" ")[0]:r.ne,r.m,r.e,cx,cy,small,!!r.img)});
+  lb+=lab(r.id,(big[2]-big[0])<70?r.n.split(" ")[0]:r.n,(big[2]-big[0])<70?r.ne.split(" ")[0]:r.ne,r.m,r.e,cx,cy,small,false)});
  /* external wall outline: thicker */
  const inner=l.rooms.filter(r=>!r.x).flatMap(r=>r.r);const ex=[Math.min(...inner.map(q=>q[0])),Math.min(...inner.map(q=>q[1])),Math.max(...inner.map(q=>q[2])),Math.max(...inner.map(q=>q[3]))];
  wl+=`<rect x="${ex[0]}" y="${ex[1]}" width="${ex[2]-ex[0]}" height="${ex[3]-ex[1]}" fill="none" stroke="#263236" stroke-width="11"/>`;
@@ -745,7 +752,7 @@ const draw=i=>{const l=L[i],[x0,y0,x1,y1]=l.box;L.forEach((_,k)=>$("t"+k).setAtt
  let dr="";(l.doors||[]).forEach(([x,y,o,s])=>{const P={r:`M${x} ${y}h${s}M${x} ${y}A${s} ${s} 0 0 1 ${x+s} ${y+s}`,l:`M${x} ${y}h${-s}M${x} ${y}A${s} ${s} 0 0 0 ${x-s} ${y+s}`,d:`M${x} ${y}v${s}M${x} ${y}A${s} ${s} 0 0 0 ${x+s} ${y+s}`,u:`M${x} ${y}v${-s}M${x} ${y}A${s} ${s} 0 0 1 ${x+s} ${y-s}`}[o];dr+=`<path d="${P}" fill="none" stroke="#263236" stroke-width="1.3"/>`});
  /* scale bar 5 m and north arrow */
  const sb=`<g transform="translate(${x0+20} ${y1-26})"><rect width="${PX*5}" height="8" fill="#fff" stroke="#263236"/>${[0,2,4].map(k=>`<rect x="${PX*k}" width="${PX}" height="8" fill="#263236"/>`).join("")}<text x="0" y="-6" style="font:600 13px Archivo">0</text><text x="${PX*5}" y="-6" text-anchor="end" style="font:600 13px Archivo">5 m</text></g>`;
- svg.innerHTML=defs.replace("</defs>",`<linearGradient id="inoxg" x1="0" x2="1"><stop offset="0" stop-color="#9aa4aa"/><stop offset=".5" stop-color="#eef2f4"/><stop offset="1" stop-color="#8f999f"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#263236"/></marker></defs>`)+fl+fu+hl+wl+wn+dr+lb+sb+hit;
+ svg.innerHTML=defs.replace("</defs>",`<linearGradient id="inoxg" x1="0" x2="1"><stop offset="0" stop-color="#9aa4aa"/><stop offset=".5" stop-color="#eef2f4"/><stop offset="1" stop-color="#8f999f"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#263236"/></marker></defs>`)+fl+fu+hl+wl+wn+dr+bathCue(l)+lb+sb+hit;
  const rows=l.rooms;const tot=rows.filter(r=>!r.x).reduce((s,r)=>s+r.m,0);
  $("tb").innerHTML=rows.filter(r=>!r.x).map(r=>`<tr class="row" data-id="${r.id}"><td>${bi(r.n,r.ne)}${r.img?`<span class="zmini" title="Pianta del bagno" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>`:""}${r.d?`<small>${bi(r.d,r.de)}</small>`:""}</td><td class="n">${fmt(r.m)}</td></tr>`).join("")+`<tr class="tot"><td>${bi("Totale netto interno","Total net internal")}</td><td class="n">${fmt(Math.round(tot*10)/10)}</td></tr>`+rows.filter(r=>r.x).map(r=>`<tr class="row ext" data-id="${r.id}"><td>${bi(r.n,r.ne)}${r.d?`<small>${bi(r.d,r.de)}</small>`:""}</td><td class="n">${fmt(r.m)}</td></tr>`).join("");
  document.querySelectorAll("#pl-svg .hit,#pl-tb tr.row").forEach(e=>{e.addEventListener("click",()=>sel(e.dataset.id));e.addEventListener("mouseenter",()=>sel(e.dataset.id))})};
