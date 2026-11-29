@@ -64,6 +64,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .hero .art{position:absolute;inset:0}
 .hero .art svg,.hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,22,.62) 0%,rgba(10,18,22,.42) 32%,rgba(10,18,22,.12) 55%,rgba(10,18,22,0) 68%),linear-gradient(180deg,rgba(10,18,22,.45) 0%,rgba(10,18,22,0) 22%,rgba(10,18,22,0) 40%,rgba(10,18,22,.82) 100%)}
+/* indicatori di interattività */
+.zchip{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(14,18,20,.62);border:1px solid rgba(243,234,216,.55);color:#f3ead8;pointer-events:none;transition:transform .25s,background .25s}
+.zchip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+figure:hover .zchip,figure:focus-visible .zchip{transform:scale(1.12);background:#c8452a;border-color:#c8452a}
+#pl-bath figure{position:relative}
+.ipill{display:inline-flex!important;align-items:center;gap:8px;font-size:13px!important;font-weight:600;color:var(--ink)!important;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 9px;opacity:1!important}
+.ipill svg,.section-fig .ipill svg,.plan .ipill svg{position:static!important;inset:auto!important;display:inline-block!important;width:16px!important;height:16px!important;flex:none;fill:none;stroke:#c8452a;stroke-width:2;color:#c8452a}
+.section-fig .hint.ipill{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+.plan{position:relative}
+.ipill.onplan{position:absolute;top:12px;left:12px;margin:0;z-index:2;background:rgba(255,255,255,.92);color:#141c20!important;border-color:#dfe4e2}
+@media(prefers-reduced-motion:no-preference){.ipill svg circle:last-child{animation:ip 2.4s ease-out infinite;transform-origin:12px 12px}}
+@keyframes ip{0%{opacity:1;transform:scale(.6)}70%,100%{opacity:0;transform:scale(1.25)}}
 /* Apertura in stile classico */
 .hero h1{font-family:Newsreader,Georgia,serif;font-stretch:normal;letter-spacing:0;font-weight:500;color:#f3ead8}
 .hero h1 .vc{color:#f3ead8;font-size:1.32em;letter-spacing:.02em;line-height:.95;margin-bottom:.1em;font-weight:500;text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -421,7 +433,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
       <g class="lvl" data-i="2"><rect x="80" y="270" width="440" height="88" rx="4"/><text x="300" y="320" text-anchor="middle" font-size="20" font-weight="700">Taverna</text></g>
       <text x="586" y="252" text-anchor="end" font-size="13" fill="var(--mute)" id="porLbl">portico</text>
     </svg>
-    <p class="hint"><span class="it">Tocca un piano per aprirne la pianta.</span><span class="en">Tap a floor to open its plan.</span></p>
+    <p class="hint ipill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8"/></svg><span class="it">Tocca un piano per aprirne la pianta</span><span class="en">Tap a floor to open its plan</span></p>
   </div>
   <div>
     <h2><span class="it">Tre livelli, una casa per una famiglia grande</span><span class="en">Three levels for a large family</span></h2>
@@ -438,7 +450,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
   <div class="minisec"><div id="pl-mini"></div><p class="hint"><span class="it">Tocca un piano per cambiarlo</span><span class="en">Tap a floor to switch</span></p></div></div>
   <div class="pltabs" role="tablist" id="pl-tabs"></div>
   <div class="plboard">
-    <div class="plan"><svg id="pl-svg" role="img" aria-label="Pianta / Floor plan"></svg>
+    <div class="plan"><p class="ipill onplan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8"/></svg><span class="it">Tocca un ambiente</span><span class="en">Tap a room</span></p><svg id="pl-svg" role="img" aria-label="Pianta / Floor plan"></svg>
       <div class="legend"><span><i style="background:#e6d5bd"></i><span class="it">Parquet</span><span class="en">Oak</span></span><span><i style="background:#ece9e1"></i><span class="it">Pietra</span><span class="en">Stone</span></span><span><i style="background:#e2c3a8"></i><span class="it">Cotto</span><span class="en">Terracotta</span></span><span><i style="background:#dbe8f2"></i><span class="it">Bagni</span><span class="en">Bathrooms</span></span><span><i style="background:#dfe8d6"></i><span class="it">Esterni</span><span class="en">Outdoor</span></span><span><i style="background:#9ec4e0;border-color:#5f93bd"></i><span class="it">Finestre</span><span class="en">Windows</span></span></div>
     </div>
     <div>
@@ -752,7 +764,7 @@ $("lbX").onclick=closeLB;lb.addEventListener("click",e=>{if(e.target===lb)closeL
 $("lbS").addEventListener("click",()=>{const S=$("lbS"),M=window.Motion;S.classList.toggle("z");if(M&&!RMq.matches)M.animate("#pl-lbI",{opacity:[.4,1]},{duration:.3})});
 document.addEventListener("click",e=>{const t=e.target.closest("#pl-svg .hit,#pl-tb tr.row,#pl-bath figure");if(t&&ALL[t.dataset.id]&&ALL[t.dataset.id].img){e.preventDefault();openLB(t.dataset.id)}});
 const B=Object.values(ALL).filter(r=>r.img);
-$("bath").innerHTML=(`<h3>${bi("I quattro bagni nel dettaglio","The four bathrooms in detail")}</h3>${B.map(r=>`<figure data-id="${r.id}" tabindex="0" role="button"><img src="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy"><figcaption><b>${bi(r.n+", "+r.lv,r.ne+", "+r.lve)}</b>, ${fmt(r.m)} m². ${bi(r.d,r.de)}</figcaption></figure>`).join("")}`);
+$("bath").innerHTML=(`<h3>${bi("I quattro bagni nel dettaglio","The four bathrooms in detail")}</h3>${B.map(r=>`<figure data-id="${r.id}" tabindex="0" role="button"><span class="zchip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><img src="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy"><figcaption><b>${bi(r.n+", "+r.lv,r.ne+", "+r.lve)}</b>, ${fmt(r.m)} m². ${bi(r.d,r.de)}</figcaption></figure>`).join("")}`);
 }
 /* section -> plan transition */
 {const vS=$("vSec"),vP=$("vPlan"),fig=vS.querySelector(".section-fig"),mini=$("pl-mini"),box=vP.querySelector(".plan");let cur=1;
@@ -780,7 +792,7 @@ $("bath").innerHTML=(`<h3>${bi("I quattro bagni nel dettaglio","The four bathroo
 }
 /* photos */
 if(CFG.hero){const img=document.createElement("img");img.src=CFG.hero;img.alt="Villa Ceredo";$("art").innerHTML="";$("art").appendChild(img);if(CFG.heroVirtual){const t=document.createElement("span");t.className="vbadge hb";t.innerHTML=bi("Immagine elaborata virtualmente","Virtually edited image");$("art").appendChild(t);}}
-if(CFG.photos.length){$("galleria").hidden=false;$("navfoto").hidden=false;$("gal").innerHTML=CFG.photos.map(p=>`<figure>${p.v?`<span class="vbadge">${bi("Arredamento virtuale","Virtual staging")}</span>`:""}<img src="${esc(p.src)}" alt="${esc(p.it)}" loading="lazy"><figcaption>${bi(p.it,p.en)}</figcaption></figure>`).join("");}
+if(CFG.photos.length){$("galleria").hidden=false;$("navfoto").hidden=false;$("gal").innerHTML=CFG.photos.map(p=>`<figure><span class="zchip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>${p.v?`<span class="vbadge">${bi("Arredamento virtuale","Virtual staging")}</span>`:""}<img src="${esc(p.src)}" alt="${esc(p.it)}" loading="lazy"><figcaption>${bi(p.it,p.en)}</figcaption></figure>`).join("");}
 const gal=$("gal");const step=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:"smooth"});
 $("gp").onclick=()=>step(-1);$("gn").onclick=()=>step(1);
 gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
