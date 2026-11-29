@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <title>Villa indipendente in vendita a Borgomanero (NO), Villa Ceredo</title>
 <meta name="description" content="Villa indipendente del 2011 in vendita a Borgomanero (NO): 305 m² su tre livelli, terreno di 627 m², 6 camere, 4 bagni, taverna con ingresso indipendente, box per tre auto. Classe energetica B. 649.000 €.">
 <link rel="canonical" href="https://caporale.pro/villa-ceredo/">
@@ -14,10 +15,11 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SingleFamilyResidence", "name": "Villa Ceredo", "description": "Villa indipendente del 2011 in vendita a Borgomanero (NO): 305 m² su tre livelli, terreno di 627 m², 6 camere, 4 bagni, taverna con ingresso indipendente, box per tre auto. Classe energetica B. 649.000 €.", "url": "https://caporale.pro/villa-ceredo/", "address": {"@type": "PostalAddress", "streetAddress": "Via Ceredo 17", "addressLocality": "Borgomanero", "postalCode": "28021", "addressRegion": "NO", "addressCountry": "IT"}, "geo": {"@type": "GeoCoordinates", "latitude": 45.706125, "longitude": 8.472768}, "floorSize": {"@type": "QuantitativeValue", "value": 305, "unitCode": "MTK"}, "numberOfBedrooms": 6, "numberOfBathroomsTotal": 4, "yearBuilt": 2011, "image": ["https://caporale.pro/villa-ceredo/foto/s3-esterno-allestito.jpg"], "offers": {"@type": "Offer", "price": 649000, "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-italic.woff2) format("woff2")}
+
 /* VOICE calm and exact, like a builder's specification for a house built with care
    IDEA the capitolato (specification sheet) and the section drawing of an architect's project
    PICTURE the villa full bleed with the Alps behind; the memorable element is the clickable section through the three levels
@@ -121,6 +123,8 @@ body[data-lang=en] .ic.opt b::after{content:" (optional)"}
 .stop b{display:block;font-size:22px;font-weight:800;white-space:nowrap}
 .stop span{font-size:14px;color:var(--mute)}
 .mapbox{position:relative;margin-top:36px;border-radius:8px;overflow:hidden;background:#263236;min-height:clamp(280px,42vw,460px)}
+.btn.wa{background:#1f8f4e;color:#fff;display:inline-flex;align-items:center;gap:10px}.btn.wa svg{width:20px;height:20px}.btn.wa:hover{background:#18763f}
+.mapnote{display:block;font-size:13px;opacity:.75;margin-top:10px}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mapfallback{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;color:#e9eef0;padding:24px;background:radial-gradient(circle at 50% 45%,#3a4a4f 0,#263236 60%)}
 .mapfallback b{font-size:22px;font-stretch:112%}
@@ -354,6 +358,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
       <div class="p" id="price"></div>
       <div class="e"><span class="it">Classe energetica</span><span class="en">Energy class</span> <span id="eclass"></span></div>
       <div class="e">IPE <span id="ipe"></span></div>
+      <div class="e"><span class="it">Libera subito</span><span class="en">Available immediately</span></div>
     </div>
   </div>
 </header>
@@ -370,8 +375,8 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
 
 <section class="band brief" id="breve"><div class="wrap">
   <h2><span class="it">La villa in breve</span><span class="en">The villa at a glance</span></h2>
-  <p class="it">Villa indipendente del 2011 su tre livelli: 305 m² commerciali su un terreno di 627 m². Al piano terra il soggiorno con cucina prende luce su tre lati da grandi vetrate e si apre sul portico con cucina esterna; la zona notte ha la suite con cabina armadio e bagno e due camere, tutte e tre con terrazzo. In mansarda due camere sotto le travi in legno, il soppalco in vetro, il bagno con idromassaggio e doccia sauna e lo studio climatizzato con zona palestra e predisposizione per una quarta cucina. La taverna, costruita su vespaio aerato e con triplo isolamento, ha ingresso indipendente oltre all'accesso interno, cucina, soggiorno con tavolo per 12, camera, bagno e lavanderia. Box per tre auto. Vetri antisfondamento, persiane blindate, allarme e videosorveglianza, domotica, riscaldamento a pavimento, classe energetica B. Nessuna spesa condominiale; venduta parzialmente arredata.</p>
-  <p class="en">Detached villa built in 2011 on three levels: 305 m² of commercial area on a 627 m² plot. On the ground floor the living room and kitchen take light on three sides from large glazed walls and open onto the porch with its outdoor kitchen; the sleeping area has the master suite with walk-in wardrobe and en-suite and two further bedrooms, all three with terrace access. Upstairs are two bedrooms under timber beams, the glass mezzanine, a bathroom with whirlpool bath and sauna shower, and the air-conditioned study with a gym area and connections for a fourth kitchen. The lower ground, built on a ventilated crawl space with triple insulation, has its own entrance as well as internal access, a kitchen, a living area with a table for 12, a bedroom, a bathroom and a laundry. Three-car garage. Shatter-resistant glazing, armoured shutters, alarm and CCTV, home automation, underfloor heating, energy class B. No service charges; sold partly furnished.</p>
+  <p class="it">Villa indipendente del 2011 su tre livelli: 305 m² commerciali su un terreno di 627 m². Al piano terra il soggiorno con cucina prende luce su tre lati da grandi vetrate e si apre sul portico con cucina esterna; la zona notte ha la suite con cabina armadio e bagno e due camere, tutte e tre con terrazzo. In mansarda due camere sotto le travi in legno, il soppalco in vetro, il bagno con idromassaggio e doccia sauna e lo studio climatizzato con zona palestra e predisposizione per una quarta cucina. La taverna, costruita su vespaio aerato e con triplo isolamento, ha ingresso indipendente oltre all'accesso interno, cucina, soggiorno con tavolo per 12, camera, bagno e lavanderia. Box per tre auto. Vetri antisfondamento, persiane blindate, allarme e videosorveglianza, domotica, riscaldamento a pavimento, classe energetica B. Nessuna spesa condominiale; venduta parzialmente arredata. Libera subito.</p>
+  <p class="en">Detached villa built in 2011 on three levels: 305 m² of commercial area on a 627 m² plot. On the ground floor the living room and kitchen take light on three sides from large glazed walls and open onto the porch with its outdoor kitchen; the sleeping area has the master suite with walk-in wardrobe and en-suite and two further bedrooms, all three with terrace access. Upstairs are two bedrooms under timber beams, the glass mezzanine, a bathroom with whirlpool bath and sauna shower, and the air-conditioned study with a gym area and connections for a fourth kitchen. The lower ground, built on a ventilated crawl space with triple insulation, has its own entrance as well as internal access, a kitchen, a living area with a table for 12, a bedroom, a bathroom and a laundry. Three-car garage. Shatter-resistant glazing, armoured shutters, alarm and CCTV, home automation, underfloor heating, energy class B. No service charges; sold partly furnished. Available immediately.</p>
 </div></section>
 
 <section class="day" id="giornata" aria-label="Una giornata a Villa Ceredo">
@@ -485,7 +490,9 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
     <div class="mapfallback">
       <b><span class="it">Vista satellitare</span><span class="en">Satellite view</span></b>
       <span>Via Ceredo 17, 28021 Borgomanero (NO)<br>45.706125, 8.472768</span>
-      <a class="btn primary" id="maplink" href="https://maps.google.com/?q=45.706125,8.472768&amp;t=k&amp;z=19" target="_blank" rel="noopener"><span class="it">Apri in Google Maps</span><span class="en">Open in Google Maps</span></a>
+      <button class="btn primary" id="mapshow" type="button" hidden><span class="it">Mostra la mappa qui</span><span class="en">Show the map here</span></button>
+      <a class="btn ghost" id="maplink" href="https://maps.google.com/?q=45.706125,8.472768&amp;t=k&amp;z=19" target="_blank" rel="noopener"><span class="it">Apri in Google Maps</span><span class="en">Open in Google Maps</span></a>
+      <small class="mapnote" id="mapnote" hidden><span class="it">La mappa viene caricata da Google Maps solo dopo il clic.</span><span class="en">The map loads from Google Maps only after you click.</span></small>
     </div>
   </div>
 </div></section>
@@ -513,6 +520,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
     <p class="lead it">Tre domande ci aiutano a organizzare la visita nel modo più utile per te.</p>
     <p class="lead en">Three questions help us plan the most useful viewing for you.</p>
     <p><b class="it">Contatto</b><b class="en">Contact</b><br><span id="contact"></span></p>
+    <p><a class="btn wa" id="wabtn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg><span class="it">Scrivimi su WhatsApp</span><span class="en">Message me on WhatsApp</span></a></p>
   </div>
   <div>
     <form id="f" novalidate>
@@ -548,7 +556,8 @@ const CFG={
   energyClass:"B",
   ipe:"50,48 kWh/m² anno",
   contact:"Salvatore Caporale",
-  mailTo:["caporale66","gmail.com"],  /* destinatario delle richieste */
+  mailTo:["caporale66","gmail.com"],
+  wa:["974","5055","3691"],  /* WhatsApp */  /* destinatario delle richieste */
   costs:[],
   route:[["","Villa Ceredo","Villa Ceredo"],["5'","Centro e stazione","Centre and station"],["5'","Casello A26","A26 motorway"],["20'","Lago d'Orta","Lake Orta"],["25'","Lago Maggiore","Lake Maggiore"],["40'","Malpensa","Malpensa airport"],["60'","Milano","Milan"]],
   hero:"foto/s3-esterno-allestito.jpg",heroVirtual:true,
@@ -583,11 +592,13 @@ const INCL=[["Due cucine su misura","Two fitted kitchens","Piano terra e taverna
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(a,b)=>`<span class="it">${esc(a)}</span><span class="en">${esc(b)}</span>`;
-const todo="";
+const todo="";const EN0=()=>document.body.dataset.lang==="en";
 $("price").textContent=CFG.price.toLocaleString("it-IT")+" €";
 $("eclass").innerHTML=CFG.energyClass?esc(CFG.energyClass):todo;
 $("ipe").innerHTML=CFG.ipe?esc(CFG.ipe):todo;
-{const em=CFG.mailTo.join("@");$("contact").innerHTML=esc(CFG.contact)+`<br><a href="mailto:${em}?subject=Villa%20Ceredo">${esc(em)}</a>`;}
+{const em=CFG.mailTo.join("@"),wa=CFG.wa.join("");$("contact").innerHTML=esc(CFG.contact)+`<br><a href="mailto:${em}?subject=Villa%20Ceredo">${esc(em)}</a>`;
+ const w=$("wabtn");const msg=()=>EN0()?"Hello, I am writing about Villa Ceredo in Borgomanero.":"Buongiorno, la contatto per Villa Ceredo a Borgomanero.";
+ w.addEventListener("click",e=>{e.preventDefault();vcTrack("whatsapp","Contatto WhatsApp");window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg())}`,"_blank","noopener")});}
 $("feat").innerHTML=FEAT.map(f=>`<div class="fc"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[f[0]]}</svg><div><h3>${bi(f[1],f[2])}</h3><p>${bi(f[3],f[4])}</p></div></div>`).join("");
 $("incl").innerHTML=INCL.map(c=>`<div class="ic${c[4]?" opt":""}"><b>${bi(c[0],c[1])}</b><span>${bi(c[2],c[3])}</span></div>`).join("");
 $("route").innerHTML=CFG.route.map(s=>`<div class="stop"><i></i><b>${esc(s[0]||"·")}</b><span>${bi(s[1],s[2])}</span></div>`).join("");
@@ -780,7 +791,7 @@ $("l-it").addEventListener("click",calc);$("l-en").addEventListener("click",calc
 
 /* Google Maps satellite: embedded where the host allows it (own domain), link otherwise */
 let topOk=false;try{topOk=window.top===window.self}catch(e){}
-if(topOk&&!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){const f=document.createElement("iframe");f.src="https://maps.google.com/maps?q=45.706125,8.472768&t=k&z=19&output=embed";f.loading="lazy";f.title="Mappa satellitare / Satellite map";f.referrerPolicy="no-referrer-when-downgrade";$("mapbox").appendChild(f);}
+if(topOk&&!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)){$("mapshow").hidden=false;$("mapnote").hidden=false;$("mapshow").onclick=()=>{const f=document.createElement("iframe");f.src="https://maps.google.com/maps?q=45.706125,8.472768&t=k&z=19&output=embed";f.title="Mappa satellitare / Satellite map";f.referrerPolicy="no-referrer-when-downgrade";$("mapbox").appendChild(f);vcTrack("mappa","Mappa satellitare aperta")};}
 /* nav */
 const nav=$("nav");const onScroll=()=>nav.classList.toggle("solid",scrollY>60);addEventListener("scroll",onScroll,{passive:true});onScroll();
 /* form */
