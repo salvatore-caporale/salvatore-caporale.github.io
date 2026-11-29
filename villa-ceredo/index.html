@@ -408,7 +408,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <table class="pltab"><thead><tr><th><span class="it">Ambiente</span><span class="en">Room</span></th><th class="n">m²</th></tr></thead><tbody id="pl-tb"></tbody></table>
       <p class="lvlnote" id="pl-note"></p>
       
-      <p class="foot"><span class="it">Superfici nette calpestabili; ≈ indica una misura stimata in scala dal disegno. Esterni e box esclusi dal totale interno. Superficie commerciale complessiva: 305 m².</span><span class="en">Net floor areas; ≈ marks a figure scaled from the drawing. Outdoor areas and garage excluded from the internal total. Total commercial area: 305 m².</span></p>
+      <p class="foot"><span class="it">Superfici nette indicative, ricavate dalla planimetria di progetto. Esterni e box esclusi dal totale interno. Superficie commerciale complessiva: 305 m².</span><span class="en">Indicative net floor areas, taken from the design plans. Outdoor areas and garage excluded from the internal total. Total commercial area: 305 m².</span></p>
     </div>
   </div>
   <div class="bath" id="pl-bath"></div>
@@ -662,7 +662,7 @@ const F={
  moto:(x,y)=>`<ellipse cx="${x+14}" cy="${y+18}" rx="14" ry="7" fill="#3b3f3d"/><ellipse cx="${x+86}" cy="${y+18}" rx="14" ry="7" fill="#3b3f3d"/><rect x="${x+12}" y="${y+9}" width="76" height="18" rx="9" fill="#8a959b" stroke="#5b6266"/><rect x="${x+38}" y="${y+11}" width="26" height="14" rx="6" fill="#4a4f52"/><path d="M${x+82} ${y+2}V${y+34}" stroke="#3b3f3d" stroke-width="3" stroke-linecap="round"/>`,
  gym:(x,y)=>`<rect x="${x}" y="${y}" width="90" height="34" rx="6" fill="#5b5f5d"/><rect x="${x+15}" y="${y+70}" width="60" height="110" rx="6" fill="#c9bfb1" stroke="#8a8f8c"/><circle cx="${x+110}" cy="${y+17}" r="10" fill="#5b5f5d"/>`,
  stair:(a,b,c,d)=>{let s="";const v=d-b>c-a;const st=13;if(v){for(let y=b+st;y<d-4;y+=st)s+=`<path d="M${a+6} ${y}H${c-6}" stroke="#9aa19d" stroke-width="1.2"/>`;s+=`<path d="M${(a+c)/2} ${d-12}V${b+14}" stroke="#263236" stroke-width="1.6" marker-end="url(#ar)"/>`}return s}};
-const lab=(id,nm,ne,m,e,cx,cy,small)=>{const t1=nm.length>ne.length?nm:ne,t2=(e?"≈ ":"")+fmt(m)+" m²";const fs1=small?14:17,fs2=small?16:21;const w=Math.max(t1.length*fs1*.56,t2.length*fs2*.58)+22,h=small?46:56;
+const lab=(id,nm,ne,m,e,cx,cy,small)=>{const t1=nm.length>ne.length?nm:ne,t2=fmt(m)+" m²";const fs1=small?14:17,fs2=small?16:21;const w=Math.max(t1.length*fs1*.56,t2.length*fs2*.58)+22,h=small?46:56;
  return `<g class="lab" data-id="${id}" transform="translate(${cx} ${cy})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="6"/><text class="n it" text-anchor="middle" y="${small?-4:-5}" style="font-size:${fs1}px">${esc(nm)}</text><text class="n en" text-anchor="middle" y="${small?-4:-5}" style="font-size:${fs1}px">${esc(ne)}</text><text class="a" text-anchor="middle" y="${small?15:19}" style="font-size:${fs2}px">${esc(t2)}</text></g>`};
 const labPos={m1:[570,180],m5:[985,170],m8:[975,360],m2:[742,163],m4:[815,105],m6:[942,272],t3:[742,700],t4:[742,950],t5:[825,688],t6:[903,672],t7:[870,822],s2:[478,1690],s4:[745,1600],s5:[905,1655],s6:[907,1572],s8:[960,1792],t9:[1040,960],t10:[838,960],s1:[740,1430],t12:[640,575]};
 $("tabs").innerHTML=L.map((l,i)=>{const t=l.rooms.filter(r=>!r.x).reduce((s,r)=>s+r.m,0);return `<button role="tab" id="pl-t${i}" aria-selected="false">${bi(l.name,l.ne)}<small>${Math.round(t)} m²</small></button>`}).join("");
@@ -687,7 +687,7 @@ const draw=i=>{const l=L[i],[x0,y0,x1,y1]=l.box;L.forEach((_,k)=>$("t"+k).setAtt
  const sb=`<g transform="translate(${x0+20} ${y1-26})"><rect width="${PX*5}" height="8" fill="#fff" stroke="#263236"/>${[0,2,4].map(k=>`<rect x="${PX*k}" width="${PX}" height="8" fill="#263236"/>`).join("")}<text x="0" y="-6" style="font:600 13px Archivo">0</text><text x="${PX*5}" y="-6" text-anchor="end" style="font:600 13px Archivo">5 m</text></g>`;
  svg.innerHTML=defs.replace("</defs>",`<linearGradient id="inoxg" x1="0" x2="1"><stop offset="0" stop-color="#9aa4aa"/><stop offset=".5" stop-color="#eef2f4"/><stop offset="1" stop-color="#8f999f"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#263236"/></marker></defs>`)+fl+fu+hl+wl+wn+dr+lb+sb+hit;
  const rows=l.rooms;const tot=rows.filter(r=>!r.x).reduce((s,r)=>s+r.m,0);
- $("tb").innerHTML=rows.filter(r=>!r.x).map(r=>`<tr class="row" data-id="${r.id}"><td>${bi(r.n,r.ne)}${r.d?`<small>${bi(r.d,r.de)}</small>`:""}</td><td class="n${r.e?" est":""}">${r.e?"≈ ":""}${fmt(r.m)}</td></tr>`).join("")+`<tr class="tot"><td>${bi("Totale netto interno","Total net internal")}</td><td class="n">≈ ${fmt(Math.round(tot*10)/10)}</td></tr>`+rows.filter(r=>r.x).map(r=>`<tr class="row ext" data-id="${r.id}"><td>${bi(r.n,r.ne)}${r.d?`<small>${bi(r.d,r.de)}</small>`:""}</td><td class="n${r.e?" est":""}">${r.e?"≈ ":""}${fmt(r.m)}</td></tr>`).join("");
+ $("tb").innerHTML=rows.filter(r=>!r.x).map(r=>`<tr class="row" data-id="${r.id}"><td>${bi(r.n,r.ne)}${r.d?`<small>${bi(r.d,r.de)}</small>`:""}</td><td class="n">${fmt(r.m)}</td></tr>`).join("")+`<tr class="tot"><td>${bi("Totale netto interno","Total net internal")}</td><td class="n">${fmt(Math.round(tot*10)/10)}</td></tr>`+rows.filter(r=>r.x).map(r=>`<tr class="row ext" data-id="${r.id}"><td>${bi(r.n,r.ne)}${r.d?`<small>${bi(r.d,r.de)}</small>`:""}</td><td class="n">${fmt(r.m)}</td></tr>`).join("");
  document.querySelectorAll("#pl-svg .hit,#pl-tb tr.row").forEach(e=>{e.addEventListener("click",()=>sel(e.dataset.id));e.addEventListener("mouseenter",()=>sel(e.dataset.id))})};
 const ALL=Object.fromEntries(L.flatMap(l=>l.rooms.map(r=>[r.id,{...r,lv:l.name,lve:l.ne}])));
 const sel=id=>{document.querySelectorAll("#spazi [data-id]").forEach(e=>e.classList.toggle("on",e.dataset.id===id));const r=ALL[id];
@@ -698,7 +698,7 @@ document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.close
 const lb=$("lb"),card=$("lbC"),RMq=matchMedia("(prefers-reduced-motion: reduce)");let busy=false;
 const openLB=id=>{const r=ALL[id];if(!r||!r.img||busy)return;
  $("lbT").innerHTML=bi(r.n+", "+r.lv,r.ne+", "+r.lve);$("lbI").src=r.img;$("lbI").alt=(EN()?"Detail plan, ":"Pianta di dettaglio, ")+(EN()?r.ne:r.n);
- $("lbP").innerHTML=`≈ ${fmt(r.m)} m². ${bi(r.d+".",r.de+".")} ${bi("Pianta di progetto in scala 1:20. Tocca il disegno per ingrandirlo ancora.","Design plan at 1:20. Tap the drawing to zoom further.")}`;
+ $("lbP").innerHTML=`${fmt(r.m)} m². ${bi(r.d+".",r.de+".")} ${bi("Pianta di progetto. Tocca il disegno per ingrandirlo ancora.","Design plan. Tap the drawing to zoom further.")}`;
  $("lbS").classList.remove("z");lb.showModal();const M=window.Motion;
  if(M&&!RMq.matches){M.animate(lb,{backgroundColor:["rgba(15,21,24,0)","rgba(15,21,24,.72)"]},{duration:.35});
   M.animate(card,{y:["100vh","18vh","0vh"],scale:[.45,.62,1],opacity:[0,1,1]},{duration:.75,times:[0,.55,1],easing:[.2,.75,.2,1]})}};
@@ -708,7 +708,7 @@ $("lbX").onclick=closeLB;lb.addEventListener("click",e=>{if(e.target===lb)closeL
 $("lbS").addEventListener("click",()=>{const S=$("lbS"),M=window.Motion;S.classList.toggle("z");if(M&&!RMq.matches)M.animate("#pl-lbI",{opacity:[.4,1]},{duration:.3})});
 document.addEventListener("click",e=>{const t=e.target.closest("#pl-svg .hit,#pl-tb tr.row,#pl-bath figure");if(t&&ALL[t.dataset.id]&&ALL[t.dataset.id].img){e.preventDefault();openLB(t.dataset.id)}});
 const B=Object.values(ALL).filter(r=>r.img);
-$("bath").innerHTML=(`<h3>${bi("I quattro bagni nel dettaglio","The four bathrooms in detail")}</h3>${B.map(r=>`<figure data-id="${r.id}" tabindex="0" role="button"><img src="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy"><figcaption><b>${bi(r.n+", "+r.lv,r.ne+", "+r.lve)}</b>, ≈ ${fmt(r.m)} m². ${bi(r.d,r.de)}</figcaption></figure>`).join("")}`);
+$("bath").innerHTML=(`<h3>${bi("I quattro bagni nel dettaglio","The four bathrooms in detail")}</h3>${B.map(r=>`<figure data-id="${r.id}" tabindex="0" role="button"><img src="${esc(r.img)}" alt="${esc(r.n)}" loading="lazy"><figcaption><b>${bi(r.n+", "+r.lv,r.ne+", "+r.lve)}</b>, ${fmt(r.m)} m². ${bi(r.d,r.de)}</figcaption></figure>`).join("")}`);
 }
 /* section -> plan transition */
 {const vS=$("vSec"),vP=$("vPlan"),fig=vS.querySelector(".section-fig"),mini=$("pl-mini"),box=vP.querySelector(".plan");let cur=1;
