@@ -138,6 +138,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px s
 #out.ok pre,#out.ok .outb{display:none}
 .privacy{font-size:13px;opacity:.75;margin:4px 0 0}
 #f textarea{font:inherit;width:100%;resize:vertical}
+.ferr{margin:0;color:#ffb4a0;font-weight:600;font-size:15px}
 #fsend[disabled]{opacity:.6;cursor:wait}
 footer{background:#121b1f;color:#9fb0b6;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
@@ -499,8 +500,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   </div>
   <div>
     <form id="f" novalidate>
-      <label><span class="it">Nome e cognome</span><span class="en">Full name</span><input id="fn" autocomplete="name"></label>
-      <label><span class="it">Email o telefono</span><span class="en">Email or phone</span><input id="fc" autocomplete="email"></label>
+      <label class="full"><span class="it">Nome e cognome</span><span class="en">Full name</span><input id="fn" autocomplete="name" required></label>
+      <label><span class="it">Email</span><span class="en">Email</span><input id="fe" type="email" autocomplete="email" inputmode="email"></label>
+      <label><span class="it">Telefono</span><span class="en">Phone</span><input id="ft" type="tel" autocomplete="tel" inputmode="tel" placeholder="+39 …"></label>
+      <p class="full ferr" id="ferr" role="alert" hidden></p>
       <label class="full"><span class="it">Devi vendere una casa prima di acquistare?</span><span class="en">Do you need to sell before buying?</span><select id="q1"><option>No</option><option>Sì / Yes</option></select></label>
       <label><span class="it">Acquisterai con mutuo?</span><span class="en">Mortgage needed?</span><select id="q2"><option>No</option><option>Sì, già deliberato / Approved</option><option>Sì, da richiedere / To apply</option></select></label>
       <label><span class="it">Entro quando?</span><span class="en">Moving within</span><select id="q3"><option>3 mesi / months</option><option>6 mesi / months</option><option>12 mesi / months</option><option>Da definire / Not decided</option></select></label>
@@ -772,13 +775,18 @@ const nav=$("nav");const onScroll=()=>nav.classList.toggle("solid",scrollY>60);a
 /* form */
 const EN2=()=>document.body.dataset.lang==="en";
 $("f").addEventListener("submit",async e=>{e.preventDefault();if($("fh").value)return;
-  const n=$("fn").value.trim(),c=$("fc").value.trim();if(!n){$("fn").focus();return}if(!c){$("fc").focus();return}
-  const data={"Nome":n,"Contatto":c,"Casa da vendere prima":$("q1").value,"Mutuo":$("q2").value,"Trasferimento entro":$("q3").value,"Messaggio":$("fm").value.trim()||"-","Lingua":EN2()?"EN":"IT"};
+  const n=$("fn").value.trim(),em1=$("fe").value.trim(),tel=$("ft").value.trim(),err=$("ferr");err.hidden=true;
+  const fail=(it,en,el)=>{err.innerHTML=bi(it,en);err.hidden=false;el.focus()};
+  if(!n)return fail("Inserisci nome e cognome.","Please enter your full name.",$("fn"));
+  if(!em1&&!tel)return fail("Inserisci almeno un recapito: email o telefono.","Please enter at least an email or a phone number.",$("fe"));
+  if(em1&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em1))return fail("L'indirizzo email non sembra corretto.","The email address does not look right.",$("fe"));
+  if(tel&&tel.replace(/\D/g,"").length<6)return fail("Il numero di telefono non sembra corretto.","The phone number does not look right.",$("ft"));
+  const data={"Nome":n,"Email":em1||"-","Telefono":tel||"-","Casa da vendere prima":$("q1").value,"Mutuo":$("q2").value,"Trasferimento entro":$("q3").value,"Messaggio":$("fm").value.trim()||"-","Lingua":EN2()?"EN":"IT"};
   const txt="Richiesta di visita, Villa Ceredo\n"+Object.entries(data).map(([k,v])=>k+": "+v).join("\n");
   const em=CFG.mailTo.join("@");$("msg").textContent=txt;$("mailto").href=`mailto:${em}?subject=${encodeURIComponent("Richiesta visita Villa Ceredo")}&body=${encodeURIComponent(txt)}`;
   const btn=$("fsend"),lbl=btn.innerHTML;btn.disabled=true;btn.innerHTML=bi("Invio in corso…","Sending…");let ok=false;
   try{const r=await fetch("https://formsubmit.co/ajax/"+em,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-     body:JSON.stringify({...data,_subject:"Richiesta visita Villa Ceredo: "+n,_template:"table",_captcha:"false",_replyto:c.includes("@")?c:undefined})});
+     body:JSON.stringify({...data,_subject:"Richiesta visita Villa Ceredo: "+n,_template:"table",_captcha:"false",_replyto:em1||undefined})});
      const j=await r.json().catch(()=>({}));ok=r.ok&&(j.success===true||j.success==="true");}catch(err){ok=false}
   btn.disabled=false;btn.innerHTML=lbl;const out=$("out");out.style.display="block";out.classList.toggle("ok",ok);
   $("outT").innerHTML=ok?bi("Richiesta inviata. Ti ricontatteremo entro 24 ore.","Request sent. We will get back to you within 24 hours."):bi("L'invio automatico non è riuscito. Puoi inviare la richiesta con la tua email o copiare il testo.","Automatic sending failed. You can send the request with your email app or copy the text.");
