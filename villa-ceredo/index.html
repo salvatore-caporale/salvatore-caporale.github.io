@@ -135,6 +135,8 @@ nav.solid .brand{color:#c8452a}
 .rooms li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--stone);transform:translateY(-1px)}
 .rooms li.hi::before{background:var(--terra)}
 .lvlnote{color:var(--mute);font-size:15px;margin:14px 0 0}
+.furn{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px;padding:22px 24px;border:1px solid #c8452a;border-left-width:5px;border-radius:8px;background:light-dark(#fbf3ee,#2a1f1a)}
+.furn h3{margin:0 0 6px;font-size:20px}.furn p{margin:0;max-width:62ch}
 .incl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px);border-bottom:1px solid var(--line)}
 .ic{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px}
 .ic b{font-size:17px}
@@ -394,6 +396,7 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
       <div class="e"><span class="it">Classe energetica</span><span class="en">Energy class</span> <span id="eclass"></span></div>
       <div class="e">IPE <span id="ipe"></span></div>
       <div class="e"><span class="it">Libera subito</span><span class="en">Available immediately</span></div>
+      <div class="e"><span class="it">Semiarredata, arredi cedibili</span><span class="en">Partly furnished, furniture available</span></div>
     </div>
   </div>
 </header>
@@ -410,8 +413,8 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
 
 <section class="band brief" id="breve"><div class="wrap">
   <h2><span class="it">La villa in breve</span><span class="en">The villa at a glance</span></h2>
-  <p class="it">Villa indipendente completata a fine 2015, su tre livelli: 305 m² commerciali su un terreno di 627 m². Al piano terra il soggiorno con cucina prende luce su tre lati da grandi vetrate e si apre sul portico con cucina esterna; la zona notte ha la suite con cabina armadio e bagno e due camere, tutte e tre con terrazzo. In mansarda due camere sotto le travi in legno, il soppalco in vetro, il bagno con idromassaggio e doccia sauna, l'area giochi e lo studio climatizzato con zona palestra e predisposizione per una quarta cucina. La taverna, costruita su vespaio aerato e con triplo isolamento, ha ingresso indipendente oltre all'accesso interno, cucina, soggiorno con tavolo per 12, camera, bagno e lavanderia. Box per tre auto. Vetri antisfondamento, persiane blindate, allarme e videosorveglianza, domotica, riscaldamento a pavimento, classe energetica B. Nessuna spesa condominiale; venduta parzialmente arredata. Libera subito.</p>
-  <p class="en">Detached villa completed in late 2015, on three levels: 305 m² of commercial area on a 627 m² plot. On the ground floor the living room and kitchen take light on three sides from large glazed walls and open onto the porch with its outdoor kitchen; the sleeping area has the master suite with walk-in wardrobe and en-suite and two further bedrooms, all three with terrace access. Upstairs are two bedrooms under timber beams, the glass mezzanine, a bathroom with whirlpool bath and sauna shower, a play area and the air-conditioned office with a gym area and connections for a fourth kitchen. The lower ground, built on a ventilated crawl space with triple insulation, has its own entrance as well as internal access, a kitchen, a living area with a table for 12, a bedroom, a bathroom and a laundry. Three-car garage. Shatter-resistant glazing, armoured shutters, alarm and CCTV, home automation, underfloor heating, energy class B. No service charges; sold partly furnished. Available immediately.</p>
+  <p class="it">Villa indipendente completata a fine 2015, su tre livelli: 305 m² commerciali su un terreno di 627 m². Al piano terra il soggiorno con cucina prende luce su tre lati da grandi vetrate e si apre sul portico con cucina esterna; la zona notte ha la suite con cabina armadio e bagno e due camere, tutte e tre con terrazzo. In mansarda due camere sotto le travi in legno, il soppalco in vetro, il bagno con idromassaggio e doccia sauna, l'area giochi e lo studio climatizzato con zona palestra e predisposizione per una quarta cucina. La taverna, costruita su vespaio aerato e con triplo isolamento, ha ingresso indipendente oltre all'accesso interno, cucina, soggiorno con tavolo per 12, camera, bagno e lavanderia. Box per tre auto. Vetri antisfondamento, persiane blindate, allarme e videosorveglianza, domotica, riscaldamento a pavimento, classe energetica B. Nessuna spesa condominiale. Venduta semiarredata, con la possibilità di avere anche gli altri arredi. Libera subito.</p>
+  <p class="en">Detached villa completed in late 2015, on three levels: 305 m² of commercial area on a 627 m² plot. On the ground floor the living room and kitchen take light on three sides from large glazed walls and open onto the porch with its outdoor kitchen; the sleeping area has the master suite with walk-in wardrobe and en-suite and two further bedrooms, all three with terrace access. Upstairs are two bedrooms under timber beams, the glass mezzanine, a bathroom with whirlpool bath and sauna shower, a play area and the air-conditioned office with a gym area and connections for a fourth kitchen. The lower ground, built on a ventilated crawl space with triple insulation, has its own entrance as well as internal access, a kitchen, a living area with a table for 12, a bedroom, a bathroom and a laundry. Three-car garage. Shatter-resistant glazing, armoured shutters, alarm and CCTV, home automation, underfloor heating, energy class B. No service charges. Sold partly furnished, with the option to take over the rest of the furniture. Available immediately.</p>
 </div></section>
 
 <section class="day" id="giornata" aria-label="Una giornata a Villa Ceredo">
@@ -479,10 +482,15 @@ if(!/(^|\.)caporale\.pro$|github\.io$/.test(h))return;var s=document.createEleme
     <p class="blb-cap" id="pl-lbP"></p>
   </div>
 </dialog>
-<section class="band"><div class="wrap">
-  <h2><span class="it">Cosa resta in casa</span><span class="en">Included in the sale</span></h2>
-  <p class="lead it">La villa è venduta parzialmente arredata.</p><p class="lead en">The villa is sold partly furnished.</p>
+<section class="band" id="arredi"><div class="wrap">
+  <h2><span class="it">Semiarredata, pronta da abitare</span><span class="en">Partly furnished, ready to move in</span></h2>
+  <p class="lead it">Cucine su misura, climatizzatori e armadi a muro restano nel prezzo. Gli altri arredi presenti in casa possono essere ceduti insieme alla villa.</p><p class="lead en">Fitted kitchens, air conditioning and built-in wardrobes are included in the price. The rest of the furniture in the house can be taken over with the villa.</p>
   <div class="incl" id="incl"></div>
+  <div class="furn">
+    <div><h3><span class="it">Arredi cedibili su richiesta</span><span class="en">Furniture available on request</span></h3>
+    <p class="it">Mobili, complementi e attrezzature della palestra si possono lasciare in casa, in tutto o in parte, a condizioni da concordare. Chi arriva da lontano entra in una casa già vissuta, senza traslochi né acquisti.</p><p class="en">Furniture, fittings and gym equipment can stay, in full or in part, on terms to be agreed. Buyers coming from afar can move into a lived-in home without shipping or shopping.</p></div>
+    <a class="btn primary" href="#visita" id="furnask"><span class="it">Chiedi l'elenco degli arredi</span><span class="en">Ask for the furniture list</span></a>
+  </div>
 </div></section>
 
 <section class="band tint" id="galleria" hidden><div class="wrap">
@@ -853,6 +861,7 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();if($("fh").value)r
   vcTrack(ok?"modulo-inviato":"modulo-non-inviato",ok?"Richiesta di visita inviata":"Richiesta di visita non inviata");
   if(ok)$("f").reset();out.setAttribute("tabindex","-1");out.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});out.focus({preventScroll:true});});
 $("mailto").addEventListener("click",()=>vcTrack("modulo-email","Richiesta inviata con la propria email"));
+$("furnask").addEventListener("click",()=>{const m=$("fm");if(m&&!m.value)m.value=EN2()?"I would like the list of furniture that can stay with the house.":"Vorrei ricevere l'elenco degli arredi cedibili.";vcTrack("arredi","Richiesta elenco arredi")});
 $("copy").onclick=()=>{navigator.clipboard?.writeText($("msg").textContent).then(()=>{$("copy").textContent="✓"}).catch(()=>{})};
 
 /* transitions: Motion (inView, animate) + Anime.js (numbers), all off under reduced motion */
